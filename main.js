@@ -164,12 +164,13 @@ const COFFEE_SLUG = "fippli";
   });
 
   const share = document.getElementById("share");
-  const shareLabel = share.textContent;
+  const shareLabel = document.getElementById("share-label");
+  const shareText = shareLabel.textContent;
 
   const showOnShareButton = (message) => {
-    share.textContent = message;
+    shareLabel.textContent = message;
     setTimeout(() => {
-      share.textContent = shareLabel;
+      shareLabel.textContent = shareText;
     }, 2000);
   };
 
@@ -185,12 +186,12 @@ const COFFEE_SLUG = "fippli";
         await navigator.share({ text, url });
       } else {
         await navigator.clipboard.writeText(`${text} ${url}`);
-        showOnShareButton("📋 Kopierat!");
+        showOnShareButton("Kopierat!");
       }
     } catch (error) {
       // AbortError means that the visitor closed the share sheet.
       if (error.name !== "AbortError") {
-        showOnShareButton("😢 Gick inte");
+        showOnShareButton("Gick inte");
       }
     }
   });
