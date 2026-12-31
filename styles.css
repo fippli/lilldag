@@ -57,3 +57,33 @@ p {
   color: #888888;
   margin: 8px 0px;
 }
+
+#actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.button {
+  font-family: "Montserrat";
+  font-size: 1rem;
+  font-weight: 700;
+  color: #222;
+  background-color: #ffdd00;
+  border: 3px solid #222;
+  border-radius: 999px;
+  padding: 12px 20px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: #222;
+  color: #ffdd00;
+}
+
+.button[hidden] {
+  display: none;
+}

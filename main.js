@@ -1,3 +1,6 @@
+// The part after buymeacoffee.com/. The button stays hidden while this is empty.
+const COFFEE_SLUG = "fippli";
+
 (function () {
   const weekNames = [
     "söndag",
@@ -28,4 +31,10 @@
       Array.from({ length: n }, (_, i) => "lill-").join("") +
       getNameOf(lillDay);
   });
+
+  if (COFFEE_SLUG) {
+    const coffee = document.getElementById("coffee");
+    coffee.href = `https://buymeacoffee.com/${COFFEE_SLUG}`;
+    coffee.hidden = false;
+  }
 })();
