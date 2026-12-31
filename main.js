@@ -1,5 +1,5 @@
 // The part after buymeacoffee.com/. The button stays hidden while this is empty.
-const COFFEE_SLUG = "";
+const COFFEE_SLUG = "fippli";
 
 (function () {
   const weekNames = [
