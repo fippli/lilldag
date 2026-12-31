@@ -1,12 +1,35 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap");
 
 body {
-  padding: 10px;
+  padding: 0;
   margin: 0;
   box-sizing: border-box;
-  width: 100vw;
-  height: 100vh;
-  overflow: scroll;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #fff;
+}
+
+/* One color per weekday, 0 is Sunday. */
+[data-day="0"] {
+  background-color: #ffd23f;
+}
+[data-day="1"] {
+  background-color: #6ec6ff;
+}
+[data-day="2"] {
+  background-color: #7ddc6f;
+}
+[data-day="3"] {
+  background-color: #ff9f45;
+}
+[data-day="4"] {
+  background-color: #b79cff;
+}
+[data-day="5"] {
+  background-color: #ff7a70;
+}
+[data-day="6"] {
+  background-color: #ff8fcb;
 }
 
 *,
@@ -22,24 +45,24 @@ body {
 
 #page-title {
   --title-color: #222;
-  font-size: 20vw;
+  line-height: 1.15;
+  white-space: nowrap;
   font-family: "Montserrat";
   color: var(--title-color);
-  text-transform: capitalize;
+  cursor: pointer;
+  user-select: none;
   margin: 0;
-  padding-bottom: 25px;
-  margin-bottom: 25px;
-  border-bottom: 3px solid var(--title-color);
+  padding: 16px 20px 24px;
+  margin-bottom: 12px;
+  border-radius: 12px;
   font-weight: 700;
 }
 
 main {
   display: flex;
   flex-direction: column;
-  background-color: rgb(250, 245, 230);
   width: 100%;
-  height: 100%;
-  padding: 16px;
+  padding: 12px;
 }
 
 .content-wrapper {
@@ -50,38 +73,152 @@ main {
   padding: 32px;
 }
 
+#title-text {
+  display: inline-block;
+}
+
+/* One line on wide screens, so the title does not fill the whole window. */
+@media (min-width: 600px) {
+  #title-text br {
+    display: none;
+  }
+}
+
+#days {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 600px) {
+  #days {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  #days {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
 p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px;
+  border-radius: 12px;
   font-family: "Montserrat";
-  font-size: 1rem;
+  line-height: 1.1;
   font-weight: 500;
-  color: #888888;
-  margin: 8px 0px;
+  color: #222;
+  margin: 0;
+  animation: slide-in 0.5s calc(0.4s + var(--i, 0) * 0.08s) ease-out backwards;
+}
+
+p.saturday {
+  color: #000;
+  font-weight: 900;
+}
+
+.letter {
+  display: inline-block;
+  animation: bounce-in 0.7s calc(var(--i) * 0.06s) backwards,
+    wave 3s calc(1.5s + var(--i) * 0.12s) ease-in-out infinite;
+}
+
+.confetti {
+  position: fixed;
+  font-size: 2rem;
+  pointer-events: none;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes bounce-in {
+  from {
+    opacity: 0;
+    transform: translateY(-60vh) rotate(-30deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(12%) rotate(6deg);
+  }
+  80% {
+    transform: translateY(-6%) rotate(-3deg);
+  }
+}
+
+@keyframes wave {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: translateY(-8%) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  p,
+  .letter {
+    animation: none;
+  }
 }
 
 #actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-top: 24px;
+  margin-bottom: 12px;
 }
 
 .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 8px;
+  border: none;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.2);
+  color: #222;
   font-family: "Montserrat";
   font-size: 1rem;
   font-weight: 700;
-  color: #222;
-  background-color: #ffdd00;
-  border: 3px solid #222;
-  border-radius: 999px;
-  padding: 12px 20px;
   text-decoration: none;
   cursor: pointer;
+  transition: box-shadow 0.15s;
 }
 
-.button:hover,
+.button:hover {
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.3);
+}
+
 .button:focus-visible {
-  background-color: #222;
-  color: #ffdd00;
+  outline: 3px solid #222;
+  outline-offset: 2px;
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .button[hidden] {

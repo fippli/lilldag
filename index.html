@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sv">
   <head>
     <meta charset="UTF-8" />
@@ -7,38 +7,61 @@
     <link href="styles.css" rel="stylesheet" />
 
     <title>Lilldag</title>
-    <meta name="description" content="Onsdag är lill-lördag. Men vad är det idag?" />
+    <meta
+      name="description"
+      content="Onsdag är lill-lördag. Men vad är det idag?"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lilldag.se/" />
     <meta property="og:title" content="Vilken lilldag är det idag?" />
-    <meta property="og:description" content="Onsdag är lill-lördag. Men vad är det idag?" />
+    <meta
+      property="og:description"
+      content="Onsdag är lill-lördag. Men vad är det idag?"
+    />
     <meta property="og:image" content="https://lilldag.se/share.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script src="https://coldreader.io/a.js" data-site="fihYEazV" defer></script>
+    <script
+      src="https://coldreader.io/a.js"
+      data-site="fihYEazV"
+      defer
+    ></script>
   </head>
   <body>
     <main>
       <h1 id="page-title">
-        <span id="lill">Lill-</span><br />
-        <span id="day-name"></span>
+        <span id="title-text"
+          ><span id="lill">Lill-</span><br /><span id="day-name"></span
+        ></span>
       </h1>
-
-      <p id="x2"></p>
-      <p id="x3"></p>
-      <p id="x4"></p>
-      <p id="x5"></p>
-      <p id="x6"></p>
-      <p id="x7"></p>
 
       <div id="actions">
         <button id="share" class="button" type="button">
-          🎉 Sprid lillglädjen
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
+          </svg>
+          <span id="share-label">Dela lilldag</span>
         </button>
         <a id="coffee" class="button" target="_blank" rel="noopener" hidden>
-          ☕ Bjud på en lillkaffe
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" />
+            <path d="M17 10h1a3 3 0 0 1 0 6h-1M7 2v3M10 2v3M13 2v3" />
+          </svg>
+          <span>Stöd lilldag</span>
         </a>
+      </div>
+
+      <div id="days">
+        <p id="x2"></p>
+        <p id="x3"></p>
+        <p id="x4"></p>
+        <p id="x5"></p>
+        <p id="x6"></p>
+        <p id="x7"></p>
       </div>
     </main>
   </body>
