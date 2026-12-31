@@ -54,7 +54,7 @@ body {
   margin: 0;
   padding: 16px 20px 24px;
   margin-bottom: 12px;
-  border-radius: 24px;
+  border-radius: 12px;
   font-weight: 700;
 }
 
@@ -110,7 +110,7 @@ p {
   min-width: 0;
   min-height: 0;
   padding: 16px;
-  border-radius: 24px;
+  border-radius: 12px;
   font-family: "Montserrat";
   line-height: 1.1;
   font-weight: 500;
@@ -189,7 +189,7 @@ p.saturday {
   color: #222;
   background-color: #ffdd00;
   border: 3px solid #222;
-  border-radius: 24px;
+  border-radius: 12px;
   padding: 12px 8px;
   display: grid;
   place-items: center;
