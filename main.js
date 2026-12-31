@@ -185,12 +185,12 @@ const COFFEE_SLUG = "fippli";
         await navigator.share({ text, url });
       } else {
         await navigator.clipboard.writeText(`${text} ${url}`);
-        showOnShareButton("📋 Kopierat! Klistra in hos en vän");
+        showOnShareButton("📋 Kopierat!");
       }
     } catch (error) {
       // AbortError means that the visitor closed the share sheet.
       if (error.name !== "AbortError") {
-        showOnShareButton("😢 Det gick inte att dela");
+        showOnShareButton("😢 Gick inte");
       }
     }
   });
