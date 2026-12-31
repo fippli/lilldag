@@ -50,10 +50,60 @@ const COFFEE_SLUG = "fippli";
     element.style.setProperty("--i", n);
     element.classList.toggle("saturday", lillDay === 6);
 
-    element.innerHTML =
-      Array.from({ length: n }, (_, i) => "lill-").join("") +
-      getNameOf(lillDay);
+    const text = document.createElement("span");
+    text.textContent = "lill-".repeat(n) + getNameOf(lillDay);
+    element.replaceChildren(text);
   });
+
+  const contentSize = (box) => {
+    const style = getComputedStyle(box);
+    return {
+      width:
+        box.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight),
+      height:
+        box.clientHeight -
+        parseFloat(style.paddingTop) -
+        parseFloat(style.paddingBottom),
+    };
+  };
+
+  // The title does not wrap, so its width grows linearly with the font size.
+  const fitTitle = () => {
+    const text = document.getElementById("title-text");
+    pageTitle.style.fontSize = "100px";
+    const scale = contentSize(pageTitle).width / text.offsetWidth;
+    // One pixel of margin, because browsers round glyph widths.
+    pageTitle.style.fontSize = `${Math.floor(100 * scale) - 1}px`;
+  };
+
+  // The tiles wrap after hyphens, so search for the largest size that fits.
+  const fitTile = (tile) => {
+    const text = tile.firstElementChild;
+    const { width, height } = contentSize(tile);
+    let low = 8;
+    let high = 200;
+
+    while (high - low > 0.5) {
+      const size = (low + high) / 2;
+      tile.style.fontSize = `${size}px`;
+      const fits = text.scrollWidth <= width && text.offsetHeight <= height;
+      if (fits) low = size;
+      else high = size;
+    }
+
+    tile.style.fontSize = `${low}px`;
+  };
+
+  const fitAll = () => {
+    fitTitle();
+    document.querySelectorAll("#days p").forEach(fitTile);
+  };
+
+  fitAll();
+  new ResizeObserver(fitAll).observe(document.getElementById("days"));
+  document.fonts.addEventListener("loadingdone", fitAll);
 
   if (COFFEE_SLUG) {
     const coffee = document.getElementById("coffee");

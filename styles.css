@@ -45,7 +45,8 @@ body {
 
 #page-title {
   --title-color: #222;
-  font-size: 16vw;
+  line-height: 1.15;
+  white-space: nowrap;
   font-family: "Montserrat";
   color: var(--title-color);
   cursor: pointer;
@@ -72,6 +73,17 @@ main {
   padding: 32px;
 }
 
+#title-text {
+  display: inline-block;
+}
+
+/* One line on wide screens, so the title does not fill the whole window. */
+@media (min-width: 600px) {
+  #title-text br {
+    display: none;
+  }
+}
+
 #days {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -91,11 +103,16 @@ main {
 }
 
 p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
   padding: 16px;
   border-radius: 24px;
   font-family: "Montserrat";
-  font-size: 1rem;
+  line-height: 1.1;
   font-weight: 500;
   color: #222;
   margin: 0;
@@ -162,7 +179,7 @@ p.saturday {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 24px;
+  margin-bottom: 12px;
 }
 
 .button {
@@ -173,7 +190,7 @@ p.saturday {
   background-color: #ffdd00;
   border: 3px solid #222;
   border-radius: 999px;
-  padding: 12px 20px;
+  padding: 12px 16px;
   text-decoration: none;
   cursor: pointer;
 }
