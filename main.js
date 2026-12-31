@@ -17,10 +17,9 @@ const COFFEE_SLUG = "fippli";
   const lill = getNameOf((today + 3) % 7);
   const lillLill = getNameOf((today + 6) % 7);
 
-  // styles.css has one color theme per weekday.
-  document.body.dataset.day = (today + 3) % 7;
-
   const pageTitle = document.getElementById("page-title");
+  // styles.css has one color per weekday.
+  pageTitle.dataset.day = (today + 3) % 7;
   const dayName = lill[0].toUpperCase() + lill.slice(1);
   pageTitle.setAttribute("aria-label", `Lill-${dayName}`);
 
@@ -47,6 +46,7 @@ const COFFEE_SLUG = "fippli";
 
     const lillDay = (today + 3 * n) % 7;
 
+    element.dataset.day = lillDay;
     element.style.setProperty("--i", n);
     element.classList.toggle("saturday", lillDay === 6);
 

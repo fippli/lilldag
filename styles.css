@@ -6,46 +6,30 @@ body {
   box-sizing: border-box;
   min-height: 100vh;
   overflow-x: hidden;
-  background: linear-gradient(120deg, var(--a), var(--b), var(--c), var(--a));
-  background-size: 300% 300%;
-  animation: drift 20s ease-in-out infinite alternate;
+  background: #fff;
 }
 
-/* One theme per weekday, 0 is Sunday. */
-body {
-  --a: #ffdd00;
-  --b: #ff9a5c;
-  --c: #ff8ac0;
+/* One color per weekday, 0 is Sunday. */
+[data-day="0"] {
+  background-color: #ffd23f;
 }
-body[data-day="1"] {
-  --a: #8ecbff;
-  --b: #b9a7ff;
-  --c: #8df0e0;
+[data-day="1"] {
+  background-color: #6ec6ff;
 }
-body[data-day="2"] {
-  --a: #a8f06a;
-  --b: #ffe44d;
-  --c: #6fe3b4;
+[data-day="2"] {
+  background-color: #7ddc6f;
 }
-body[data-day="3"] {
-  --a: #ffb347;
-  --b: #ffe44d;
-  --c: #ff9a8a;
+[data-day="3"] {
+  background-color: #ff9f45;
 }
-body[data-day="4"] {
-  --a: #d9a7ff;
-  --b: #ff9ad5;
-  --c: #8ecbff;
+[data-day="4"] {
+  background-color: #b79cff;
 }
-body[data-day="5"] {
-  --a: #ff9a8a;
-  --b: #ffc83d;
-  --c: #e6a0ff;
+[data-day="5"] {
+  background-color: #ff7a70;
 }
-body[data-day="6"] {
-  --a: #ff8ac0;
-  --b: #ffe44d;
-  --c: #7fe0ff;
+[data-day="6"] {
+  background-color: #ff8fcb;
 }
 
 *,
@@ -61,15 +45,15 @@ body[data-day="6"] {
 
 #page-title {
   --title-color: #222;
-  font-size: 20vw;
+  font-size: 16vw;
   font-family: "Montserrat";
   color: var(--title-color);
   cursor: pointer;
   user-select: none;
   margin: 0;
-  padding-bottom: 25px;
-  margin-bottom: 25px;
-  border-bottom: 3px solid var(--title-color);
+  padding: 16px 20px 24px;
+  margin-bottom: 12px;
+  border-radius: 24px;
   font-weight: 700;
 }
 
@@ -88,12 +72,33 @@ main {
   padding: 32px;
 }
 
+#days {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 600px) {
+  #days {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  #days {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
 p {
+  aspect-ratio: 1;
+  padding: 16px;
+  border-radius: 24px;
   font-family: "Montserrat";
   font-size: 1rem;
   font-weight: 500;
-  color: #333;
-  margin: 8px 0px;
+  color: #222;
+  margin: 0;
   animation: slide-in 0.5s calc(0.4s + var(--i, 0) * 0.08s) ease-out backwards;
 }
 
@@ -112,12 +117,6 @@ p.saturday {
   position: fixed;
   font-size: 2rem;
   pointer-events: none;
-}
-
-@keyframes drift {
-  to {
-    background-position: 100% 100%;
-  }
 }
 
 @keyframes slide-in {
@@ -153,7 +152,6 @@ p.saturday {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body,
   p,
   .letter {
     animation: none;
